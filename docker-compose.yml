@@ -1,0 +1,11 @@
+services:
+  gssh-daemon:
+    build: .
+    container_name: gssh-daemon
+    environment:
+      - GSSH_BIND=0.0.0.0
+    ports:
+      - "8422:8422"
+    volumes:
+      - ~/.gssh:/root/.gssh
+    restart: unless-stopped
